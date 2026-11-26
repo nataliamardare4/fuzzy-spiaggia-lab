@@ -151,10 +151,10 @@ def edit_beach_spot(
         is_active=valid_active,
     )
     if not updated:
-        raise ValueError(f"Aggiornamento non riuscito per la postazione con ID {spot_id}.")
+        raise ConflictError(f"Aggiornamento non riuscito per la postazione con ID {spot_id}.")
     refreshed = get_beach_spot_by_id(connection, spot_id)
     if refreshed is None:
-        raise RuntimeError("Postazione aggiornata ma non recuperabile dal database.")
+        raise NotFoundError("Postazione aggiornata ma non recuperabile dal database.")
     return refreshed
 
 
