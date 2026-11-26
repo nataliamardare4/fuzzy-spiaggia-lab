@@ -59,11 +59,11 @@ def create_booking(
             )
             return int(cursor.lastrowid)
     except sqlite3.IntegrityError as exc:
-        raise ValueError(
+        raise ConflictError(
             "Impossibile creare la prenotazione: verifica utente, postazione e dati inseriti."
         ) from exc
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante il salvataggio della prenotazione.") from exc
+        raise BeachClubError("Errore SQL durante il salvataggio della prenotazione.") from exc
 
 
 def get_all_bookings(connection: sqlite3.Connection) -> list[dict[str, Any]]:
