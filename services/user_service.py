@@ -3,6 +3,13 @@
 import re
 import sqlite3
 from typing import Any
+from exceptions import (
+    AuthenticationError,
+    AuthorizationError,
+    ConflictError,
+    NotFoundError,
+    ValidationError,
+)
 
 from repositories.role_repository import get_role_by_id
 from repositories.user_repository import (
@@ -31,7 +38,7 @@ def _validate_username(username: str) -> str:
     """Valida e ripulisce lo username."""
     cleaned = username.strip()
     if not _USERNAME_PATTERN.match(cleaned):
-        raise ValueError(
+        raise ValidationError(
             "Username non valido: usa 3-30 caratteri (lettere, numeri, '_', '.', '-')."
         )
     return cleaned
