@@ -1,17 +1,15 @@
 """Punto d'ingresso dell'applicazione SQL + Python + Werkzeug per il beach club."""
 
 import sqlite3
-from typing import Any
 
 from config.paths import get_database_path
 from database.connection import create_connection
 from database.schema import initialize_database
+from exceptions import BeachClubError
 from repositories.role_repository import get_role_by_name
 from repositories.user_repository import create_user, get_all_users
 from security.auth import hash_password, normalize_email
 from ui.menu import run_cli_application
-from exceptions import BeachClubError
-
 
 def _ensure_initial_admin(connection: sqlite3.Connection) -> None:
     """Crea un account admin predefinito solo se non esiste ancora alcun utente nel DB."""
@@ -52,10 +50,6 @@ def main() -> None:
                 connection.close()
             except sqlite3.Error:
                 pass
-
-
-def _unused_typing_anchor(_: dict[str, Any] | None = None) -> None:
-    """Mantiene l'import Any disponibile per estensioni future."""
 
 
 if __name__ == "__main__":
