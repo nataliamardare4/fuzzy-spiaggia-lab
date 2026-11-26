@@ -2,7 +2,7 @@
 
 import sqlite3
 from typing import Any
-
+from exceptions import BeachClubError, ConflictError
 
 def create_beach_spot(
     connection: sqlite3.Connection,
@@ -23,11 +23,11 @@ def create_beach_spot(
             )
             return int(cursor.lastrowid)
     except sqlite3.IntegrityError as exc:
-        raise ValueError(
+        raise ConflictError(
             f"Impossibile creare la postazione '{code}': codice già presente o dati non validi."
         ) from exc
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la creazione della postazione.") from exc
+        raise BeachClubError("Errore SQL durante la creazione della postazione.") from exc
 
 
 def get_all_beach_spots(
