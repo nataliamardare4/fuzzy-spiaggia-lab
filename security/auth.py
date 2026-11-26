@@ -1,7 +1,7 @@
 """Funzioni di sicurezza per hashing password, verifica credenziali e ruoli."""
 
 from werkzeug.security import check_password_hash, generate_password_hash
-from exceptions import ValidationError
+from exceptions import AuthorizationError, ValidationError
 
 def normalize_email(raw_email: str) -> str:
     """Normalizza l'indirizzo email rimuovendo spazi esterni e convertendo in minuscolo."""
@@ -32,6 +32,6 @@ def is_admin_role(role_name: str | None) -> bool:
 def require_admin(role_name: str | None) -> None:
     """Solleva un errore di autorizzazione se l'utente non ha ruolo admin."""
     if not is_admin_role(role_name):
-        raise PermissionError(
+        raise AuthorizationError(
             "Accesso negato: questa sezione è riservata agli utenti con ruolo 'admin'."
         )
