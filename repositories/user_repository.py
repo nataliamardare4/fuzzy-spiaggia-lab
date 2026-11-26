@@ -98,7 +98,7 @@ def search_users(connection: sqlite3.Connection, keyword: str) -> list[dict[str,
         ).fetchall()
         return [dict(row) for row in rows]
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la ricerca utenti.") from exc
+        raise BeachClubError("Errore SQL durante la ricerca utenti.") from exc
 
 
 def update_user(
