@@ -2,7 +2,7 @@
 
 import sqlite3
 from typing import Any
-
+from exceptions import BeachClubError, ConflictError
 
 def create_user(
     connection: sqlite3.Connection,
@@ -23,11 +23,11 @@ def create_user(
             )
             return int(cursor.lastrowid)
     except sqlite3.IntegrityError as exc:
-        raise ValueError(
+        raise ConflictError(
             "Username, email già registrata oppure ruolo non valido."
         ) from exc
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la registrazione dell'utente.") from exc
+        raise BeachClubError("Errore SQL durante la registrazione dell'utente.") from exc
 
 
 def get_all_users(connection: sqlite3.Connection) -> list[dict[str, Any]]:
