@@ -142,8 +142,8 @@ def delete_beach_spot(connection: sqlite3.Connection, spot_id: int) -> bool:
             )
             return cursor.rowcount > 0
     except sqlite3.IntegrityError as exc:
-        raise ValueError(
+        raise ConflictError(
             "Impossibile eliminare la postazione: esistono prenotazioni associate."
         ) from exc
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante l'eliminazione della postazione.") from exc
+        raise BeachClubError("Errore SQL durante l'eliminazione della postazione.") from exc
