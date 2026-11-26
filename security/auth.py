@@ -1,7 +1,7 @@
 """Funzioni di sicurezza per hashing password, verifica credenziali e ruoli."""
 
 from werkzeug.security import check_password_hash, generate_password_hash
-
+from exceptions import ValidationError
 
 def normalize_email(raw_email: str) -> str:
     """Normalizza l'indirizzo email rimuovendo spazi esterni e convertendo in minuscolo."""
@@ -11,7 +11,7 @@ def normalize_email(raw_email: str) -> str:
 def hash_password(plain_password: str) -> str:
     """Genera un hash sicuro della password tramite Werkzeug."""
     if not plain_password or not plain_password.strip():
-        raise ValueError("La password non può essere vuota.")
+        raise ValidationError("La password non può essere vuota.")
     return generate_password_hash(plain_password)
 
 
