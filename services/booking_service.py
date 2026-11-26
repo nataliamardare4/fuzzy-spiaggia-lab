@@ -3,6 +3,12 @@
 from datetime import datetime
 import sqlite3
 from typing import Any
+from exceptions import (
+    AuthorizationError,
+    ConflictError,
+    NotFoundError,
+    ValidationError,
+)
 
 from repositories.beach_spot_repository import get_beach_spot_by_id
 from repositories.booking_repository import (
@@ -27,7 +33,7 @@ def _validate_booking_date(raw_date: str) -> str:
     try:
         parsed = datetime.strptime(cleaned, "%Y-%m-%d")
     except ValueError as exc:
-        raise ValueError(
+        raise ValidationError(
             "Data prenotazione non valida: usa il formato YYYY-MM-DD (es. 2027-06-15)."
         ) from exc
     return parsed.strftime("%Y-%m-%d")
