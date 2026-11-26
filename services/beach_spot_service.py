@@ -74,7 +74,7 @@ def add_beach_spot(
     )
     created = get_beach_spot_by_id(connection, new_id)
     if created is None:
-        raise RuntimeError("Postazione creata ma non recuperabile dal database.")
+        raise NotFoundError("Postazione creata ma non recuperabile dal database.")
     return created
 
 
