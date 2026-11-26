@@ -2,6 +2,7 @@
 
 import sqlite3
 from typing import Any
+from exceptions import BeachClubError
 
 from services.beach_spot_service import (
     add_beach_spot,
@@ -315,7 +316,7 @@ def _handle_spots_and_bookings_menu(
                 return
             else:
                 print("Scelta non valida.")
-        except (ValueError, PermissionError, RuntimeError, sqlite3.Error) as exc:
+        except (BeachClubError, sqlite3.Error) as exc:
             print(f"Operazione non riuscita: {exc}")
 
 
