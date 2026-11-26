@@ -87,22 +87,22 @@ def add_booking(
 ) -> dict[str, Any]:
     """Crea una nuova prenotazione verificando postazione attiva e disponibilità."""
     if spot_id <= 0:
-        raise ValueError("L'ID della postazione deve essere un numero intero positivo.")
+        raise ValidationError("L'ID della postazione deve essere un numero intero positivo.")
 
     admin = is_admin_role(actor_role)
     if target_user_id is not None and target_user_id != actor_id and not admin:
-        raise PermissionError(
+        raise AuthorizationError(
             "Accesso negato: solo un amministratore può creare prenotazioni per altri utenti."
         )
     owner_user_id = target_user_id if target_user_id is not None else actor_id
     if owner_user_id <= 0:
-        raise ValueError("L'ID utente deve essere un numero intero positivo.")
+        raise ValidationError("L'ID utente deve essere un numero intero positivo.")
 
     spot = get_beach_spot_by_id(connection, spot_id)
     if spot is None:
-        raise ValueError(f"La postazione con ID {spot_id} non esiste.")
+        raise NotFoundError(f"La postazione con ID {spot_id} non esiste.")
     if spot["is_active"] != 1:
-        raise ValueError(
+        raise ConflictError(
             f"La postazione '{spot['code']}' non è attiva e non può essere prenotata."
         )
 
@@ -111,7 +111,7 @@ def add_booking(
     valid_notes = _validate_notes(notes)
 
     if is_spot_booked_on_date(connection, spot_id=spot_id, booking_date=valid_date):
-        raise ValueError(
+        raise ConflictError(
             f"La postazione '{spot['code']}' risulta già prenotata nella data {valid_date}."
         )
 
@@ -133,7 +133,7 @@ def add_booking(
     )
     created = get_booking_by_id(connection, new_booking_id)
     if created is None:
-        raise RuntimeError("Prenotazione creata ma non recuperabile dal database.")
+        raise NotFoundError("Prenotazione creata ma non recuperabile dal database.")
     return created
 
 
