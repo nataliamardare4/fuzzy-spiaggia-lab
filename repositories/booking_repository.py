@@ -83,8 +83,7 @@ def get_all_bookings(connection: sqlite3.Connection) -> list[dict[str, Any]]:
         ).fetchall()
         return [dict(row) for row in rows]
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la lettura delle prenotazioni.") from exc
-
+        raise BeachClubError("Errore SQL durante la lettura delle prenotazioni.") from exc
 
 def get_bookings_by_user(
     connection: sqlite3.Connection, user_id: int
