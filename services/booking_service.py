@@ -262,5 +262,5 @@ def remove_booking(
     find_booking_by_id(connection, actor_id, actor_role, booking_id)
     deleted = delete_booking(connection, booking_id)
     if not deleted:
-        raise ValueError(f"Eliminazione non riuscita per la prenotazione {booking_id}.")
+        raise ConflictError(f"Eliminazione non riuscita per la prenotazione {booking_id}.")
     return True
