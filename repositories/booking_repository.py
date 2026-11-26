@@ -2,7 +2,7 @@
 
 import sqlite3
 from typing import Any
-
+from exceptions import BeachClubError, ConflictError
 
 def is_spot_booked_on_date(
     connection: sqlite3.Connection,
@@ -30,7 +30,7 @@ def is_spot_booked_on_date(
         row = connection.execute(query, params).fetchone()
         return row is not None
     except sqlite3.Error as exc:
-        raise RuntimeError(
+        raise BeachClubError(
             "Errore SQL durante la verifica di disponibilità della postazione."
         ) from exc
 
