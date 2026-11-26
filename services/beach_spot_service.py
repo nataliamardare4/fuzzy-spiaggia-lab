@@ -89,14 +89,14 @@ def list_beach_spots(
 def find_beach_spot_by_id(
     connection: sqlite3.Connection, actor_role: str | None, spot_id: int
 ) -> dict[str, Any]:
-    """Recupera una postazione per ID o solleva ValueError se assente."""
+    """Recupera una postazione per ID o solleva NotFoundError se assente."""
     if spot_id <= 0:
-        raise ValueError("L'ID della postazione deve essere un numero intero positivo.")
+        raise ValidationError("L'ID della postazione deve essere un numero intero positivo.")
     spot = get_beach_spot_by_id(connection, spot_id)
     if spot is None:
-        raise ValueError(f"Nessuna postazione trovata con ID {spot_id}.")
+        raise NotFoundError(f"Nessuna postazione trovata con ID {spot_id}.")
     if not is_admin_role(actor_role) and spot["is_active"] != 1:
-        raise PermissionError(
+        raise AuthorizationError(
             "Accesso negato: la postazione richiesta non è attualmente attiva."
         )
     return spot
