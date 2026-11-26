@@ -182,7 +182,7 @@ def find_bookings_by_keyword(
     """Cerca prenotazioni per parola chiave (limitata alle proprie per utenti non admin)."""
     cleaned = keyword.strip()
     if not cleaned:
-        raise ValueError("Inserisci una parola chiave per cercare le prenotazioni.")
+        raise ValidationError("Inserisci una parola chiave per cercare le prenotazioni.")
     scoped_user_id = None if is_admin_role(actor_role) else actor_id
     return search_bookings(connection, keyword=cleaned, user_id=scoped_user_id)
 
