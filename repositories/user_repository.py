@@ -61,7 +61,7 @@ def get_user_by_id(connection: sqlite3.Connection, user_id: int) -> dict[str, An
         ).fetchone()
         return dict(row) if row else None
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la ricerca utente per ID.") from exc
+        raise BeachClubError("Errore SQL durante la ricerca utente per ID.") from exc
 
 
 def get_user_by_email(connection: sqlite3.Connection, normalized_email: str) -> dict[str, Any] | None:
