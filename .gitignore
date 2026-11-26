@@ -1,0 +1,9 @@
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.py[cod]
+amb_virtuale/
+.env
+esercizio_sql.md
+prova_es_sql.py
