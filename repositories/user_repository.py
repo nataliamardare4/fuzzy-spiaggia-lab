@@ -43,7 +43,7 @@ def get_all_users(connection: sqlite3.Connection) -> list[dict[str, Any]]:
         ).fetchall()
         return [dict(row) for row in rows]
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la lettura degli utenti.") from exc
+        raise BeachClubError("Errore SQL durante la lettura degli utenti.") from exc
 
 
 def get_user_by_id(connection: sqlite3.Connection, user_id: int) -> dict[str, Any] | None:
