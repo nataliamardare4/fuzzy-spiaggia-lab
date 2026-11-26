@@ -169,7 +169,7 @@ def search_bookings(
         rows = connection.execute(query, params).fetchall()
         return [dict(row) for row in rows]
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la ricerca prenotazioni.") from exc
+        raise BeachClubError("Errore SQL durante la ricerca prenotazioni.") from exc
 
 
 def update_booking(
