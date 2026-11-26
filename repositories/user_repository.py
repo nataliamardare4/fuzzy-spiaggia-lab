@@ -146,4 +146,4 @@ def delete_user(connection: sqlite3.Connection, user_id: int) -> bool:
             cursor = connection.execute("DELETE FROM users WHERE id = ?;", (user_id,))
             return cursor.rowcount > 0
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante l'eliminazione dell'utente.") from exc
+        raise BeachClubError("Errore SQL durante l'eliminazione dell'utente.") from exc
