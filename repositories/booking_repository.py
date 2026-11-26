@@ -131,7 +131,7 @@ def get_booking_by_id(
         ).fetchone()
         return dict(row) if row else None
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la ricerca prenotazione per ID.") from exc
+        raise BeachClubError("Errore SQL durante la ricerca prenotazione per ID.") from exc
 
 
 def search_bookings(
