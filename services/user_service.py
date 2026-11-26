@@ -48,7 +48,7 @@ def _validate_and_normalize_email(email: str) -> str:
     """Valida il formato dell'email e la normalizza interamente in minuscolo."""
     normalized = normalize_email(email)
     if not normalized or not _EMAIL_PATTERN.match(normalized):
-        raise ValueError("Indirizzo email non valido.")
+        raise ValidationError("Indirizzo email non valido.")
     return normalized
 
 
