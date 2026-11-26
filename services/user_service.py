@@ -132,14 +132,14 @@ def find_user_by_id(
 ) -> dict[str, Any]:
     """Recupera i dati di un utente (l'admin può vedere chiunque, l'utente solo se stesso)."""
     if target_user_id <= 0:
-        raise ValueError("L'ID utente deve essere un numero intero positivo.")
+        raise ValidationError("L'ID utente deve essere un numero intero positivo.")
     if not is_admin_role(actor_role) and actor_id != target_user_id:
-        raise PermissionError(
+        raise AuthorizationError(
             "Accesso negato: puoi visualizzare solo il tuo profilo utente."
         )
     user = get_user_by_id(connection, target_user_id)
     if user is None:
-        raise ValueError(f"Nessun utente trovato con ID {target_user_id}.")
+        raise NotFoundError(f"Nessun utente trovato con ID {target_user_id}.")
     safe_user = dict(user)
     safe_user.pop("password_hash", None)
     return safe_user
