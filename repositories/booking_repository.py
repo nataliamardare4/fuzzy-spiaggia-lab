@@ -196,11 +196,11 @@ def update_booking(
             )
             return cursor.rowcount > 0
     except sqlite3.IntegrityError as exc:
-        raise ValueError(
+        raise ConflictError(
             "Impossibile aggiornare la prenotazione: dati non validi o postazione inesistente."
         ) from exc
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante l'aggiornamento della prenotazione.") from exc
+        raise BeachClubError("Errore SQL durante l'aggiornamento della prenotazione.") from excc
 
 
 def delete_booking(connection: sqlite3.Connection, booking_id: int) -> bool:
