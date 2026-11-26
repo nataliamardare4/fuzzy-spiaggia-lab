@@ -65,7 +65,7 @@ def get_beach_spot_by_id(
         ).fetchone()
         return dict(row) if row else None
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la ricerca postazione per ID.") from exc
+        raise BeachClubError("Errore SQL durante la ricerca postazione per ID.") from exc
 
 
 def search_beach_spots(
