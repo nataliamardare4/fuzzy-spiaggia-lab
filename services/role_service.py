@@ -54,17 +54,15 @@ def list_roles(
     return get_all_roles(connection)
 
 
-def find_role_by_id(
-    connection: sqlite3.Connection, actor_role: str | None, role_id: int
-) -> dict[str, Any]:
-    """Recupera un ruolo per ID o solleva ValueError se assente (riservato ad admin)."""
+def find_roles_by_keyword(
+    connection: sqlite3.Connection, actor_role: str | None, keyword: str
+) -> list[dict[str, Any]]:
+    """Cerca ruoli tramite parola chiave (riservato ad admin)."""
     require_admin(actor_role)
-    if role_id <= 0:
-        raise ValueError("L'ID del ruolo deve essere un numero intero positivo.")
-    role = get_role_by_id(connection, role_id)
-    if role is None:
-        raise ValueError(f"Nessun ruolo trovato con ID {role_id}.")
-    return role
+    cleaned_keyword = keyword.strip()
+    if not cleaned_keyword:
+        raise ValidationError("Inserisci una parola chiave per la ricerca dei ruoli.")
+    return search_roles(connection, cleaned_keyword)
 
 
 def find_role_by_id(
