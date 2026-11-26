@@ -2,6 +2,7 @@
 
 import sqlite3
 from typing import Any
+from exceptions import ValidationError
 
 from repositories.role_repository import (
     create_role,
@@ -21,13 +22,13 @@ def _validate_role_fields(name: str, description: str) -> tuple[str, str]:
     cleaned_description = description.strip()
 
     if len(cleaned_name) < 2 or len(cleaned_name) > 30:
-        raise ValueError("Il nome del ruolo deve avere tra 2 e 30 caratteri.")
+        raise ValidationError("Il nome del ruolo deve avere tra 2 e 30 caratteri.")
     if not cleaned_name.replace("_", "").isalnum():
-        raise ValueError(
+        raise ValidationError(
             "Il nome del ruolo può contenere solo lettere, numeri o underscore."
         )
     if len(cleaned_description) < 4 or len(cleaned_description) > 150:
-        raise ValueError(
+        raise ValidationError(
             "La descrizione del ruolo deve avere tra 4 e 150 caratteri."
         )
     return cleaned_name, cleaned_description
