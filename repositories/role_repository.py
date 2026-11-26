@@ -103,8 +103,8 @@ def delete_role(connection: sqlite3.Connection, role_id: int) -> bool:
             cursor = connection.execute("DELETE FROM roles WHERE id = ?;", (role_id,))
             return cursor.rowcount > 0
     except sqlite3.IntegrityError as exc:
-        raise ValueError(
+        raise ConflictError(
             "Impossibile eliminare il ruolo: ci sono utenti associati a questo ruolo."
         ) from exc
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante l'eliminazione del ruolo.") from exc
+        raise BeachClubError("Errore SQL durante l'eliminazione del ruolo.") from exc
