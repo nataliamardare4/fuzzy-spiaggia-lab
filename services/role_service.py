@@ -106,12 +106,12 @@ def remove_role(
     require_admin(actor_role)
     existing = find_role_by_id(connection, actor_role, role_id)
     if existing["name"] in ("admin", "user"):
-        raise ValueError(
+        raise ConflictError(
             f"Impossibile eliminare il ruolo predefinito '{existing['name']}'."
         )
     deleted = delete_role(connection, role_id)
     if not deleted:
-        raise ValueError(f"Nessun ruolo eliminato per l'ID {role_id}.")
+        raise ConflictError(f"Nessun ruolo eliminato per l'ID {role_id}.")
     return True
 
 
