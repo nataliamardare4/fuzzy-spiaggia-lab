@@ -227,23 +227,23 @@ def remove_user(
 ) -> bool:
     """Elimina un utente (l'admin può eliminare altri account, l'utente può eliminare il proprio)."""
     if target_user_id <= 0:
-        raise ValueError("L'ID utente deve essere un numero intero positivo.")
+        raise ValidationError("L'ID utente deve essere un numero intero positivo.")
 
     target = get_user_by_id(connection, target_user_id)
     if target is None:
-        raise ValueError(f"Nessun utente trovato con ID {target_user_id}.")
+        raise NotFoundError(f"Nessun utente trovato con ID {target_user_id}.")
 
     admin = is_admin_role(actor_role)
     if not admin and actor_id != target_user_id:
-        raise PermissionError(
+        raise AuthorizationError(
             "Accesso negato: non puoi eliminare l'account di un altro utente."
         )
     if admin and actor_id == target_user_id:
-        raise ValueError(
+        raise ConflictError(
             "Per sicurezza non puoi eliminare il tuo stesso account admin mentre sei connesso."
         )
 
     deleted = delete_user(connection, target_user_id)
     if not deleted:
-        raise ValueError(f"Eliminazione non riuscita per l'utente con ID {target_user_id}.")
+        raise ConflictError(f"Eliminazione non riuscita per l'utente con ID {target_user_id}.")
     return True
