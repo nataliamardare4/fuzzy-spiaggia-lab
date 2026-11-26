@@ -47,7 +47,7 @@ def get_all_beach_spots(
         rows = connection.execute(query, params).fetchall()
         return [dict(row) for row in rows]
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la lettura delle postazioni.") from exc
+        raise BeachClubError("Errore SQL durante la lettura delle postazioni.") from exc
 
 
 def get_beach_spot_by_id(
