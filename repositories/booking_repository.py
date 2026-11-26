@@ -200,8 +200,7 @@ def update_booking(
             "Impossibile aggiornare la prenotazione: dati non validi o postazione inesistente."
         ) from exc
     except sqlite3.Error as exc:
-        raise BeachClubError("Errore SQL durante l'aggiornamento della prenotazione.") from excc
-
+        raise BeachClubError("Errore SQL durante l'aggiornamento della prenotazione.") from exc
 
 def delete_booking(connection: sqlite3.Connection, booking_id: int) -> bool:
     """Elimina definitivamente una prenotazione per ID."""
