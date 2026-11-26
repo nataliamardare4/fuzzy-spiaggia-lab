@@ -30,7 +30,7 @@ def get_all_roles(connection: sqlite3.Connection) -> list[dict[str, Any]]:
         ).fetchall()
         return [dict(row) for row in rows]
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la lettura dei ruoli.") from exc
+        raise BeachClubError("Errore SQL durante la lettura dei ruoli.") from exc
 
 
 def get_role_by_id(connection: sqlite3.Connection, role_id: int) -> dict[str, Any] | None:
