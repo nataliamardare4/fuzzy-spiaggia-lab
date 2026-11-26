@@ -10,6 +10,7 @@ from repositories.role_repository import get_role_by_name
 from repositories.user_repository import create_user, get_all_users
 from security.auth import hash_password, normalize_email
 from ui.menu import run_cli_application
+from exceptions import BeachClubError
 
 
 def _ensure_initial_admin(connection: sqlite3.Connection) -> None:
@@ -41,7 +42,7 @@ def main() -> None:
         initialize_database(connection)
         _ensure_initial_admin(connection)
         run_cli_application(connection)
-    except (ValueError, PermissionError, RuntimeError, sqlite3.Error) as exc:
+    except (BeachClubError, sqlite3.Error) as exc:
         print(f"Errore di inizializzazione: {exc}")
     except Exception as exc:
         print(f"Errore inatteso: {exc}")
