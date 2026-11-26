@@ -42,9 +42,9 @@ def _validate_booking_date(raw_date: str) -> str:
 def _validate_guests_count(guests_count: int) -> int:
     """Valida il numero di ospiti per la postazione."""
     if isinstance(guests_count, bool) or not isinstance(guests_count, int):
-        raise ValueError("Il numero di ospiti deve essere un numero intero.")
+        raise ValidationError("Il numero di ospiti deve essere un numero intero.")
     if guests_count < 1 or guests_count > _MAX_GUESTS_PER_SPOT:
-        raise ValueError(
+        raise ValidationError(
             f"Il numero di ospiti deve essere compreso tra 1 e {_MAX_GUESTS_PER_SPOT}."
         )
     return guests_count
