@@ -74,12 +74,12 @@ def register_user(
 
     if role_id is not None:
         if not is_admin_role(actor_role):
-            raise PermissionError(
+            raise AuthorizationError(
                 "Solo un amministratore può assegnare un ruolo specifico alla creazione."
             )
         role_row = get_role_by_id(connection, role_id)
         if role_row is None:
-            raise ValueError(f"Il ruolo con ID {role_id} non esiste.")
+            raise NotFoundError(f"Il ruolo con ID {role_id} non esiste.")
         target_role_id = role_id
     else:
         target_role_id = resolve_default_user_role_id(connection)
@@ -94,7 +94,7 @@ def register_user(
     )
     created_user = get_user_by_id(connection, new_user_id)
     if created_user is None:
-        raise RuntimeError("Utente creato ma non recuperabile dal database.")
+        raise NotFoundError("Utente creato ma non recuperabile dal database.")
     created_user.pop("password_hash", None)
     return created_user
 
