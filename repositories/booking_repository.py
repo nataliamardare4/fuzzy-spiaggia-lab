@@ -211,4 +211,4 @@ def delete_booking(connection: sqlite3.Connection, booking_id: int) -> bool:
             )
             return cursor.rowcount > 0
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante l'eliminazione della prenotazione.") from exc
+        raise BeachClubError("Errore SQL durante l'eliminazione della prenotazione.") from exc
