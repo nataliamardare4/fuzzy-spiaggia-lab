@@ -105,11 +105,11 @@ def authenticate_user(
     """Autentica un utente tramite email normalizzata e check_password_hash."""
     normalized_email = _validate_and_normalize_email(email)
     if not plain_password:
-        raise ValueError("Inserisci la password per effettuare l'accesso.")
+        raise ValidationError("Inserisci la password per effettuare l'accesso.")
 
     user = get_user_by_email(connection, normalized_email)
     if user is None or not verify_password(user["password_hash"], plain_password):
-        raise ValueError("Credenziali non valide: email o password errate.")
+        raise AuthenticationError("Credenziali non valide: email o password errate.")
 
     safe_user = dict(user)
     safe_user.pop("password_hash", None)
