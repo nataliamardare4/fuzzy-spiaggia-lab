@@ -202,10 +202,10 @@ def edit_booking(
     existing = find_booking_by_id(connection, actor_id, actor_role, booking_id)
 
     if spot_id <= 0:
-        raise ValueError("L'ID della postazione deve essere un numero intero positivo.")
+        raise ValidationError("L'ID della postazione deve essere un numero intero positivo.")
     spot = get_beach_spot_by_id(connection, spot_id)
     if spot is None:
-        raise ValueError(f"La postazione con ID {spot_id} non esiste.")
+        raise NotFoundError(f"La postazione con ID {spot_id} non esiste.")
 
     valid_date = _validate_booking_date(booking_date)
     valid_guests = _validate_guests_count(guests_count)
@@ -213,7 +213,7 @@ def edit_booking(
     valid_notes = _validate_notes(notes)
 
     if valid_status == "confirmed" and spot["is_active"] != 1:
-        raise ValueError(
+        raise ConflictError(
             f"Impossibile confermare: la postazione '{spot['code']}' non è attiva."
         )
 
@@ -223,7 +223,7 @@ def edit_booking(
         booking_date=valid_date,
         exclude_booking_id=booking_id,
     ):
-        raise ValueError(
+        raise ConflictError(
             f"La postazione '{spot['code']}' è già prenotata nella data {valid_date}."
         )
 
@@ -244,11 +244,11 @@ def edit_booking(
         notes=valid_notes,
     )
     if not updated and existing is None:
-        raise ValueError(f"Aggiornamento non riuscito per la prenotazione {booking_id}.")
+        raise ConflictError(f"Aggiornamento non riuscito per la prenotazione {booking_id}.")
 
     refreshed = get_booking_by_id(connection, booking_id)
     if refreshed is None:
-        raise RuntimeError("Prenotazione aggiornata ma non recuperabile dal database.")
+        raise NotFoundError("Prenotazione aggiornata ma non recuperabile dal database.")
     return refreshed
 
 
