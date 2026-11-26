@@ -119,7 +119,7 @@ def resolve_default_user_role_id(connection: sqlite3.Connection) -> int:
     """Restituisce l'ID del ruolo 'user' per le nuove registrazioni."""
     role = get_role_by_name(connection, "user")
     if role is None:
-        raise RuntimeError(
+        raise NotFoundError(
             "Ruolo predefinito 'user' non trovato nel database."
         )
     return int(role["id"])
