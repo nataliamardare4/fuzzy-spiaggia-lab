@@ -2,7 +2,7 @@
 
 import sqlite3
 from typing import Any
-
+from exceptions import BeachClubError, ConflictError
 
 def create_role(connection: sqlite3.Connection, name: str, description: str) -> int:
     """Inserisce un nuovo ruolo e restituisce il suo ID."""
@@ -17,9 +17,9 @@ def create_role(connection: sqlite3.Connection, name: str, description: str) -> 
             )
             return int(cursor.lastrowid)
     except sqlite3.IntegrityError as exc:
-        raise ValueError(f"Il ruolo '{name}' esiste già.") from exc
+        raise ConflictError(f"Il ruolo '{name}' esiste già.") from exc
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la creazione del ruolo.") from exc
+        raise BeachClubError("Errore SQL durante la creazione del ruolo.") from exc
 
 
 def get_all_roles(connection: sqlite3.Connection) -> list[dict[str, Any]]:
