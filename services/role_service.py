@@ -2,7 +2,7 @@
 
 import sqlite3
 from typing import Any
-from exceptions import ValidationError
+from exceptions import NotFoundError, ValidationError
 
 from repositories.role_repository import (
     create_role,
@@ -67,15 +67,17 @@ def find_role_by_id(
     return role
 
 
-def find_roles_by_keyword(
-    connection: sqlite3.Connection, actor_role: str | None, keyword: str
-) -> list[dict[str, Any]]:
-    """Cerca ruoli tramite parola chiave (riservato ad admin)."""
+def find_role_by_id(
+    connection: sqlite3.Connection, actor_role: str | None, role_id: int
+) -> dict[str, Any]:
+    """Recupera un ruolo per ID o solleva NotFoundError se assente (riservato ad admin)."""
     require_admin(actor_role)
-    cleaned_keyword = keyword.strip()
-    if not cleaned_keyword:
-        raise ValueError("Inserisci una parola chiave per la ricerca dei ruoli.")
-    return search_roles(connection, cleaned_keyword)
+    if role_id <= 0:
+        raise ValidationError("L'ID del ruolo deve essere un numero intero positivo.")
+    role = get_role_by_id(connection, role_id)
+    if role is None:
+        raise NotFoundError(f"Nessun ruolo trovato con ID {role_id}.")
+    return role
 
 
 def edit_role(
