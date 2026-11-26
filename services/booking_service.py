@@ -54,11 +54,10 @@ def _validate_status(status: str) -> str:
     """Valida lo stato della prenotazione ('confirmed' o 'cancelled')."""
     cleaned = status.strip().lower()
     if cleaned not in _ALLOWED_STATUSES:
-        raise ValueError(
+        raise ValidationError(
             "Stato prenotazione non valido: usa 'confirmed' oppure 'cancelled'."
         )
     return cleaned
-
 
 def _validate_notes(notes: str) -> str:
     """Valida e ripulisce le note della prenotazione."""
