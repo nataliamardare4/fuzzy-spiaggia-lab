@@ -152,7 +152,7 @@ def search_users_by_keyword(
     require_admin(actor_role)
     cleaned = keyword.strip()
     if not cleaned:
-        raise ValueError("Inserisci un termine di ricerca per gli utenti.")
+        raise ValidationError("Inserisci un termine di ricerca per gli utenti.")
     return search_users(connection, cleaned)
 
 
