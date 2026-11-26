@@ -91,9 +91,9 @@ def update_role(
             )
             return cursor.rowcount > 0
     except sqlite3.IntegrityError as exc:
-        raise ValueError(f"Impossibile aggiornare: il ruolo '{name}' è già in uso.") from exc
+        raise ConflictError(f"Impossibile aggiornare: il ruolo '{name}' è già in uso.") from exc
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante l'aggiornamento del ruolo.") from exc
+        raise BeachClubError("Errore SQL durante l'aggiornamento del ruolo.") from exc
 
 
 def delete_role(connection: sqlite3.Connection, role_id: int) -> bool:
