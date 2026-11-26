@@ -168,15 +168,15 @@ def edit_user(
 ) -> dict[str, Any]:
     """Aggiorna i dati di un utente (solo admin può cambiare ruolo o modificare altri utenti)."""
     if target_user_id <= 0:
-        raise ValueError("L'ID utente deve essere un numero intero positivo.")
+        raise ValidationError("L'ID utente deve essere un numero intero positivo.")
 
     current_user = get_user_by_id(connection, target_user_id)
     if current_user is None:
-        raise ValueError(f"Nessun utente trovato con ID {target_user_id}.")
+        raise NotFoundError(f"Nessun utente trovato con ID {target_user_id}.")
 
     admin = is_admin_role(actor_role)
     if not admin and actor_id != target_user_id:
-        raise PermissionError(
+        raise AuthorizationError(
             "Accesso negato: puoi modificare solo il tuo account."
         )
 
@@ -185,12 +185,12 @@ def edit_user(
 
     if role_id is not None and role_id != current_user["role_id"]:
         if not admin:
-            raise PermissionError(
+            raise AuthorizationError(
                 "Solo un amministratore può modificare il ruolo di un utente."
             )
         role_row = get_role_by_id(connection, role_id)
         if role_row is None:
-            raise ValueError(f"Il ruolo con ID {role_id} non esiste.")
+            raise NotFoundError(f"Il ruolo con ID {role_id} non esiste.")
         target_role_id = role_id
     else:
         target_role_id = int(current_user["role_id"])
@@ -209,11 +209,11 @@ def edit_user(
         password_hash=password_hash,
     )
     if not updated:
-        raise ValueError(f"Aggiornamento non riuscito per l'utente con ID {target_user_id}.")
+        raise ConflictError(f"Aggiornamento non riuscito per l'utente con ID {target_user_id}.")
 
     refreshed = get_user_by_id(connection, target_user_id)
     if refreshed is None:
-        raise RuntimeError("Utente aggiornato ma non recuperabile dal database.")
+        raise NotFoundError("Utente aggiornato ma non recuperabile dal database.")
     safe_user = dict(refreshed)
     safe_user.pop("password_hash", None)
     return safe_user
