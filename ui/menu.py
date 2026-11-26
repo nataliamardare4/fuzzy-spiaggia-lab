@@ -631,7 +631,7 @@ def run_cli_application(connection: sqlite3.Connection) -> None:
                 print("Scelta non valida: inserisci un numero tra quelli elencati.")
         except KeyboardInterrupt:
             print("\nOperazione interrotta da tastiera: ritorno al menu senza blocchi.")
-        except (ValueError, PermissionError, RuntimeError, sqlite3.Error) as exc:
+        except (BeachClubError, sqlite3.Error) as exc:
             print(f"\nErrore gestito: {exc}")
         except Exception as exc:
             print(f"\nSi è verificato un imprevisto gestito in sicurezza: {exc}")
