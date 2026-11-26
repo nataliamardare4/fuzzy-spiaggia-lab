@@ -112,7 +112,7 @@ def find_beach_spots_by_keyword(
     """Cerca postazioni per parola chiave ed eventuale disponibilità su una data."""
     cleaned_keyword = keyword.strip()
     if not cleaned_keyword:
-        raise ValueError("Inserisci una parola chiave (es. codice o zona) per la ricerca.")
+        raise ValidationError("Inserisci una parola chiave (es. codice o zona) per la ricerca.")
 
     normalized_date: str | None = None
     if booking_date is not None and booking_date.strip() != "":
