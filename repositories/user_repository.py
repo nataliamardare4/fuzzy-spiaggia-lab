@@ -79,7 +79,7 @@ def get_user_by_email(connection: sqlite3.Connection, normalized_email: str) -> 
         ).fetchone()
         return dict(row) if row else None
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la ricerca utente per email.") from exc
+        raise BeachClubError("Errore SQL durante la ricerca utente per email.") from exc
 
 
 def search_users(connection: sqlite3.Connection, keyword: str) -> list[dict[str, Any]]:
