@@ -579,7 +579,7 @@ def _handle_admin_section(
                 return
             else:
                 print("Scelta non valida.")
-        except (ValueError, PermissionError, RuntimeError, sqlite3.Error) as exc:
+        except (BeachClubError, sqlite3.Error) as exc:
             print(f"Azione admin non riuscita: {exc}")
 
 
