@@ -42,7 +42,7 @@ def get_role_by_id(connection: sqlite3.Connection, role_id: int) -> dict[str, An
         ).fetchone()
         return dict(row) if row else None
     except sqlite3.Error as exc:
-        raise RuntimeError("Errore SQL durante la ricerca del ruolo per ID.") from exc
+        raise BeachClubError("Errore SQL durante la ricerca del ruolo per ID.") from exc
 
 
 def get_role_by_name(connection: sqlite3.Connection, name: str) -> dict[str, Any] | None:
