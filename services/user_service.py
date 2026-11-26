@@ -55,7 +55,7 @@ def _validate_and_normalize_email(email: str) -> str:
 def _validate_plain_password(password: str) -> str:
     """Valida i requisiti minimi della password in chiaro prima dell'hashing."""
     if len(password) < 6:
-        raise ValueError("La password deve contenere almeno 6 caratteri.")
+        raise ValidationError("La password deve contenere almeno 6 caratteri.")
     return password
 
 
