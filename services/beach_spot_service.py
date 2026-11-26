@@ -166,5 +166,5 @@ def remove_beach_spot(
     find_beach_spot_by_id(connection, actor_role, spot_id)
     deleted = delete_beach_spot(connection, spot_id)
     if not deleted:
-        raise ValueError(f"Nessuna postazione eliminata per l'ID {spot_id}.")
+        raise ConflictError(f"Nessuna postazione eliminata per l'ID {spot_id}.")
     return True
