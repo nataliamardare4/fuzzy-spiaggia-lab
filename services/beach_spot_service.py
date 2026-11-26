@@ -3,6 +3,12 @@
 import re
 import sqlite3
 from typing import Any
+from exceptions import (
+    AuthorizationError,
+    ConflictError,
+    NotFoundError,
+    ValidationError,
+)
 
 from repositories.beach_spot_repository import (
     create_beach_spot,
@@ -28,20 +34,20 @@ def _validate_spot_fields(
     cleaned_zone = zone.strip()
 
     if not _SPOT_CODE_PATTERN.match(cleaned_code):
-        raise ValueError(
+        raise ValidationError(
             "Codice postazione non valido: usa 2-15 caratteri (lettere maiuscole, numeri, '-', '_')."
         )
     if len(cleaned_zone) < 2 or len(cleaned_zone) > 60:
-        raise ValueError("La zona deve avere tra 2 e 60 caratteri.")
+        raise ValidationError("La zona deve avere tra 2 e 60 caratteri.")
     if isinstance(daily_price, bool) or not isinstance(daily_price, (int, float)):
-        raise ValueError("Il prezzo giornaliero deve essere un valore numerico.")
+        raise ValidationError("Il prezzo giornaliero deve essere un valore numerico.")
 
     price_value = round(float(daily_price), 2)
     if price_value <= 0:
-        raise ValueError("Il prezzo giornaliero deve essere maggiore di zero.")
+        raise ValidationError("Il prezzo giornaliero deve essere maggiore di zero.")
 
     if is_active not in (0, 1):
-        raise ValueError("Lo stato attivo deve essere 1 (attiva) o 0 (non attiva).")
+        raise ValidationError("Lo stato attivo deve essere 1 (attiva) o 0 (non attiva).")
 
     return cleaned_code, cleaned_zone, price_value, int(is_active)
 
