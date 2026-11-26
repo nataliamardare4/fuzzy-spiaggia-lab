@@ -63,7 +63,7 @@ def _validate_notes(notes: str) -> str:
     """Valida e ripulisce le note della prenotazione."""
     cleaned = notes.strip()
     if len(cleaned) > 250:
-        raise ValueError("Le note non possono superare i 250 caratteri.")
+        raise ValidationError("Le note non possono superare i 250 caratteri.")
     return cleaned
 
 
