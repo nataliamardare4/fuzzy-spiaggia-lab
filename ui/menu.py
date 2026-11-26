@@ -390,7 +390,7 @@ def _handle_profile_menu(
                 return current_user
             else:
                 print("Scelta non valida.")
-        except (ValueError, PermissionError, RuntimeError, sqlite3.Error) as exc:
+        except (BeachClubError, sqlite3.Error) as exc:
             print(f"Errore profilo: {exc}")
 
     return current_user
