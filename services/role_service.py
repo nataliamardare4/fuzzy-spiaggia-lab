@@ -2,7 +2,7 @@
 
 import sqlite3
 from typing import Any
-from exceptions import NotFoundError, ValidationError
+from exceptions import ConflictError, NotFoundError, ValidationError
 
 from repositories.role_repository import (
     create_role,
@@ -90,12 +90,12 @@ def edit_role(
     existing = find_role_by_id(connection, actor_role, role_id)
     valid_name, valid_description = _validate_role_fields(name, description)
     if existing["name"] in ("admin", "user") and valid_name != existing["name"]:
-        raise ValueError(
+        raise ConflictError(
             f"Non è consentito rinominare il ruolo di sistema '{existing['name']}'."
         )
     updated = update_role(connection, role_id, valid_name, valid_description)
     if not updated:
-        raise ValueError(f"Aggiornamento non riuscito per il ruolo con ID {role_id}.")
+        raise ConflictError(f"Aggiornamento non riuscito per il ruolo con ID {role_id}.")
     return True
 
 
