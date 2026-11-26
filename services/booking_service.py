@@ -162,12 +162,12 @@ def find_booking_by_id(
 ) -> dict[str, Any]:
     """Recupera una prenotazione per ID verificando i permessi di accesso."""
     if booking_id <= 0:
-        raise ValueError("L'ID prenotazione deve essere un numero intero positivo.")
+        raise ValidationError("L'ID prenotazione deve essere un numero intero positivo.")
     booking = get_booking_by_id(connection, booking_id)
     if booking is None:
-        raise ValueError(f"Nessuna prenotazione trovata con ID {booking_id}.")
+        raise NotFoundError(f"Nessuna prenotazione trovata con ID {booking_id}.")
     if not is_admin_role(actor_role) and booking["user_id"] != actor_id:
-        raise PermissionError(
+        raise AuthorizationError(
             "Accesso negato: puoi visualizzare solo le tue prenotazioni."
         )
     return booking
