@@ -106,7 +106,7 @@ def get_bookings_by_user(
         ).fetchall()
         return [dict(row) for row in rows]
     except sqlite3.Error as exc:
-        raise RuntimeError(
+        raise BeachClubError(
             "Errore SQL durante la lettura delle prenotazioni dell'utente."
         ) from exc
 
