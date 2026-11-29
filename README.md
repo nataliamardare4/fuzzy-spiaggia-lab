@@ -1,3 +1,5 @@
+﻿[Presentazione del progetto (PPTX)](https://github.com/nataliamardare4/fuzzy-spiaggia-lab/blob/main/docs/presentazione_fuzzy_spiaggia.pptx)
+
 # Fuzzy Spiaggia — Beach Club Online Booking System
 
 [Italiano](#italiano) | [English](#english)
